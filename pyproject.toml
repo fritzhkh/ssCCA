@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sscca"
+version = "0.1.0"
+description = "single-sample Chemical Class Analysis (ssCCA): integrate LC-MS metabolomics datasets by shared chemical class."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "BSD-3-Clause" }
+authors = [{ name = "Fritz" }]
+keywords = ["metabolomics", "LC-MS", "ChEBI", "RefMet", "ClassyFire", "data integration"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+# Core dependencies needed for Stage 2 (ChEBI DAG) -> Stage 3 -> Stage 4 merge.
+dependencies = [
+    "pandas>=1.3",
+    "numpy>=1.21",
+    "scipy>=1.7",
+    "scikit-learn>=1.0",
+    "networkx>=2.6",
+    "requests>=2.25",
+    "openpyxl>=3.0",
+    "pronto>=2.5",
+    "PyYAML>=5.4",
+]
+
+[project.optional-dependencies]
+# Kruskal-Wallis post-hoc (Dunn) for the Stage 3 significance test.
+stats = ["scikit-posthocs>=0.7"]
+# ClassyFire structure resolution can use rdkit when available.
+classyfire = ["rdkit"]
+dev = ["pytest>=7.0", "scikit-posthocs>=0.7"]
+# Stage 1 (name -> ChEBI ID) additionally needs ChemEquivMapper, a git-only
+# package: pip install git+https://github.com/tiganouri/ChemEquivMapper
+
+[project.urls]
+Homepage = "https://github.com/fritzhkh/ssCCA"
+Repository = "https://github.com/fritzhkh/ssCCA"
+Issues = "https://github.com/fritzhkh/ssCCA/issues"
+
+[project.scripts]
+sscca = "sscca.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+# Per-stage READMEs now live inside each stage sub-package.
+"sscca.stage1_annotate" = ["README.md"]
+"sscca.stage2_chebi_dag" = ["README.md"]
+"sscca.stage2_refmet" = ["README.md"]
+"sscca.stage2_classyfire" = ["README.md"]
+"sscca.stage3_score" = ["README.md"]
+"sscca.stage4_merge" = ["README.md"]

@@ -81,7 +81,7 @@ the metabolite name directly and needs no ChEBI OBO download and no
 ChemEquivMapper, only a network connection:
 
 ```bash
-jupyter notebook examples/demo.ipynb
+jupyter notebook demo.ipynb
 ```
 
 The same run in code:
@@ -119,7 +119,7 @@ name-annotated tables:
 | ST001000  | Metabolomics Workbench | Franzosa *et al.* (2019), *Nature Microbiology* 4, 293–305 |
 | MTBLS8713 | MetaboLights | Ning *et al.* (2023), *Nature Communications* 14, 7135 |
 
-`examples/demo.ipynb` runs them through the RefMet engine and ends on three
+`demo.ipynb` runs them through the RefMet engine and ends on three
 views of the merged matrix: a PCA scores plot (samples by diagnosis), the PC1
 loadings (the classes driving the separation), and the class-statistics table
 that says which of those classes are significant. `examples/tutorial.ipynb`
@@ -173,7 +173,7 @@ A legacy `UpperClass_ChEBI` column is tolerated and ignored.
 |-----|--------|---------|
 | `class_source` | `chebi_dag` \| `refmet` \| `classyfire` | assignment engine |
 | `chebi_ontology_source` | `obo` \| `api` | ChEBI DAG only: download the OBO (`obo`, default, fast reruns) or query the EBI API per ID (`api`, no big download, slower first run) |
-| `chebi_depth` | integer (default `11`) | single fixed DAG depth |
+| `chebi_depth` | integer (default `11`) | minimum DAG depth (a floor; metabolites keep deeper natural depths) |
 | `chebi_max_step` | `2`-`5` (default `5`; the example config uses `2`) | Stage 1 cascade depth. `2` = RefMet + ChEBI name lookup (no extra resources). `3`-`5` resolve more names but need KEGG/Reactome resources ChemEquivMapper does not reliably bundle. |
 | `chebi_pipeline_mode` | `dynamic` \| integer | ChEBI DAG mode (single dataset uses integer 2) |
 | `refmet_class_level` | `super_class` \| `main_class` \| `sub_class` | RefMet only |

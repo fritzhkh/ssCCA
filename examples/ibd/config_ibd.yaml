@@ -1,0 +1,69 @@
+# ssCCA example: IBD stool cohort (ST000923 + ST001000 + MTBLS8713)
+# ------------------------------------------------------------------------
+# This config runs the ChEBI DAG engine fully ONLINE, so it works out of the box
+# with no large download and no ChemEquivMapper:
+#
+#   chebi_id_source: api        (per dataset below) resolves each metabolite name
+#                               to a ChEBI ID via the EBI ChEBI search API.
+#   chebi_ontology_source: api  builds the ChEBI DAG by querying the EBI ChEBI API
+#                               (walking parents) instead of downloading the OBO.
+#
+# Both cache their results in cache_dir, so reruns are fast.
+#
+# FOR A FULL, REPRODUCIBLE RUN, use the local OBO instead of the API on BOTH
+# stages (the OBO is the complete, pinned reference; the API is convenient but
+# slower and can shift as ChEBI updates):
+#
+#   chebi_ontology_source: obo          # download the OBO once for the DAG
+#   chemequiv_chebi_source: download    # ChemEquivMapper also uses an OBO
+#   ... and set each dataset's chebi_id_source: chemequivmapper
+#       (this needs: pip install git+https://github.com/tiganouri/ChemEquivMapper)
+#
+# For a run with no ChEBI at all, set class_source: refmet (see examples/demo.ipynb).
+#
+# Run it:
+#     sscca run --config examples/ibd/config_ibd.yaml
+#
+# (Dataset paths resolve relative to this file, so it runs from any directory.)
+
+study_title: "IBD merged cohort (ssCCA)"
+
+class_source: chebi_dag        # refmet | classyfire | chebi_dag
+chebi_ontology_source: obo     # api = build the DAG from the EBI ChEBI API (no OBO download); obo = use the OBO at obo_path
+obo_path: examples/ibd/chebi.obo   # the ONE place the OBO lives, shared by the DAG, ClassyFire and ChemEquivMapper (kept next to the data, not hidden). Downloaded here if missing.
+chebi_max_step: 2              # ChemEquivMapper depth (only used when a dataset uses chebi_id_source: chemequivmapper)
+chemequiv_chebi_source: local  # ChemEquivMapper reads the same OBO (obo_path); use 'download' to let it fetch its own instead
+chebi_depth: 11                # MINIMUM DAG depth (a floor): metabolites keep their natural, deeper depth but are never assigned shallower than this
+chebi_pipeline_mode: dynamic   # dynamic | <integer>  (single dataset -> integer 2 auto)
+
+imputation_method: half_min    # half_min | median | minimum
+zscore_scope: per_class        # per_class | global
+scoring_method: svd            # svd | zscore | kpca
+
+join_strategy: inner           # inner = shared classes (ssCCA); outer = union
+primary_factor: Diagnosis
+
+output_dir: ibd_output
+cache_dir: .sscca_cache        # RefMet/ClassyFire/API response caches (the OBO lives at obo_path above)
+
+# Map raw diagnosis codes to a shared vocabulary (optional).
+label_map:
+  CD: IBD
+  UC: IBD
+  CTR: Control
+  Control: Control
+  nonIBD: Control
+
+datasets:
+  # Name-annotated inputs resolved to ChEBI IDs online (chebi_id_source: api).
+  # For a full run, switch these to chebi_id_source: chemequivmapper (see header).
+  - name: ST000923
+    path: examples/ibd/ST000923_RefMet.csv
+    chebi_id_source: chemequivmapper
+  - name: ST001000
+    path: examples/ibd/ST001000_RefMet.csv
+    chebi_id_source: chemequivmapper
+  - name: MTBLS8713
+    path: examples/ibd/MTBLS8713_RefMet.csv
+    chebi_id_source: chemequivmapper
+    skip_log2: true            # MTBLS8713 is already log2-transformed upstream

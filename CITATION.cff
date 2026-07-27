@@ -1,0 +1,76 @@
+cff-version: 1.2.0
+message: "If you use ssCCA in your work, please cite it as below."
+title: "ssCCA: single-sample Chemical Class Analysis"
+abstract: >-
+  Integrate LC-MS metabolomics datasets that do not share the same measured
+  metabolites, by grouping metabolites into shared chemical classes (via the
+  ChEBI ontology, RefMet, or ClassyFire) and scoring each class per sample.
+type: software
+authors:
+  - given-names: Fritz Ka-Ho
+    family-names: Ho
+    # orcid: "https://orcid.org/0000-0001-8521-7222"
+version: 0.1.0
+date-released: "2026-07-21"
+license: BSD-3-Clause
+repository-code: "https://github.com/fritzhkh/ssCCA"
+keywords:
+  - metabolomics
+  - LC-MS
+  - ChEBI
+  - RefMet
+  - ClassyFire
+  - data integration
+  - single-sample analysis
+references:
+  # Public datasets used in the worked example (examples/ibd).
+  - type: article
+    title: "Multi-omics of the gut microbial ecosystem in inflammatory bowel diseases"
+    authors:
+      - family-names: Lloyd-Price
+        given-names: J.
+      - family-names: Arze
+        given-names: C.
+      - family-names: Ananthakrishnan
+        given-names: A. N.
+      - name: "et al."
+    journal: "Nature"
+    volume: 569
+    issue: 7758
+    start: 655
+    end: 662
+    year: 2019
+    notes: "Metabolomics Workbench study ST000923."
+  - type: article
+    title: "Gut microbiome structure and metabolic activity in inflammatory bowel disease"
+    authors:
+      - family-names: Franzosa
+        given-names: E. A.
+      - family-names: Sirota-Madi
+        given-names: A.
+      - family-names: Avila-Pacheco
+        given-names: J.
+      - name: "et al."
+    journal: "Nature Microbiology"
+    volume: 4
+    issue: 2
+    start: 293
+    end: 305
+    year: 2019
+    notes: "Metabolomics Workbench study ST001000."
+  - type: article
+    title: "Microbiome and metabolome features in inflammatory bowel disease via multi-omics integration analyses across cohorts"
+    authors:
+      - family-names: Ning
+        given-names: L.
+      - family-names: Zhou
+        given-names: Y. L.
+      - family-names: Sun
+        given-names: H.
+      - name: "et al."
+    journal: "Nature Communications"
+    volume: 14
+    issue: 1
+    start: 7135
+    year: 2023
+    notes: "MetaboLights study MTBLS8713."

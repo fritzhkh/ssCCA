@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+.venv/
+venv/
+
+# ssCCA runtime caches / large downloads (fetched on first run)
+chebi.obo
+*.obo
+*.obo.gz
+classification_cache.json
+chebi_name_api.json
+chebi_online_parents.json
+.sscca_cache/
+# ChemEquivMapper's own resource cache (downloaded on first run)
+.cache/
+ChEBI_Class_PCA_Output/
+
+# Pipeline outputs (regenerated; do not commit)
+sscca_output/
+ibd_output/
+ibd_output_refmet/
+ibd_output_classyfire/
+dag_assignments/
+*.xlsx
+!examples/**/*.xlsx
+
+# executed / converted notebooks (regenerated)
+**/*.nbconvert.ipynb
+
+# OS / editor
+.DS_Store
+.Rhistory
